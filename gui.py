@@ -4,6 +4,7 @@ Nella finestra sono presenti il soggetto del tracking, la cattura video e la pos
 """
 
 import tkinter as tk
+from tkinter import ttk
 
 def initialize(): # crea la finestra
     root = tk.Tk()
@@ -27,25 +28,30 @@ def frames(root): # crea le tre zone predefinite da config()
     return data_frame, video_frame, position_frame
 
 def data_zone(data_frame): # aggiunge i dati (target = cosa cerca; status = se lo trova nel frame; confidence = certezza nel riconoscerlo)
-    target_label = tk.Label(
-        data_frame,
-        text="Target: person",
-        font=("Arial", 16)
+
+    objects = ["cat", "dog", "person"]
+    combo = ttk.Combobox(
+    data_frame,
+    values=objects,
+    state="readonly"
     )
-    status_label = tk.Label(
+
+    status = tk.Label(
         data_frame,
         text="Status: Searching...",
         font=("Arial", 16)
     )
-    confidence_label = tk.Label(
+
+    confidence = tk.Label(
         data_frame,
         text="Confidence: --",
         font=("Arial", 16)
     )
-    target_label.pack() # .pack() lo mette nella finestra
-    status_label.pack()
-    confidence_label.pack()
-    return target_label,status_label, confidence_label
+
+    combo.pack() # .pack() lo mette nella finestra
+    status.pack()
+    confidence.pack()
+    return combo, status, confidence
 
 def video_zone(video_frame): # aggiunge la cattura video
     video_canvas = tk.Canvas(
@@ -66,7 +72,7 @@ if __name__ == "__main__":
     root = initialize()
     config(root)
     data_frame, video_frame, position_frame = frames(root)
-    target_label, status_label, confidence_label = data_zone(data_frame)
+    target, status, confidence = data_zone(data_frame)
     video_zone(video_frame)
     position_zone(position_frame)
     
