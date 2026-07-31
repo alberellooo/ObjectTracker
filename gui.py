@@ -11,13 +11,13 @@ def initialize(): # crea la finestra
     root.geometry("800x600") # dimensioni
     return root
 
-def config(): # distribuisce lo spazio nella finestra
+def config(root): # distribuisce lo spazio nella finestra
     root.rowconfigure(0, weight=1)  # dati
     root.rowconfigure(1, weight=5)  # video
     root.rowconfigure(2, weight=1)  # posizione
     root.columnconfigure(0, weight=1)
 
-def frames(): # crea le tre zone predefinite da config()
+def frames(root): # crea le tre zone predefinite da config()
     data_frame = tk.Frame(root)     # dati
     video_frame = tk.Frame(root)    # video
     position_frame = tk.Frame(root) # posizione
@@ -26,7 +26,7 @@ def frames(): # crea le tre zone predefinite da config()
     position_frame.grid(row=2, column=0, sticky="nsew")
     return data_frame, video_frame, position_frame
 
-def data_zone(): # aggiunge i dati (target = cosa cerca; status = se lo trova nel frame; confidence = certezza nel riconoscerlo)
+def data_zone(data_frame): # aggiunge i dati (target = cosa cerca; status = se lo trova nel frame; confidence = certezza nel riconoscerlo)
     target_label = tk.Label(
         data_frame,
         text="Target: person",
@@ -45,15 +45,16 @@ def data_zone(): # aggiunge i dati (target = cosa cerca; status = se lo trova ne
     target_label.pack() # .pack() lo mette nella finestra
     status_label.pack()
     confidence_label.pack()
+    return target_label,status_label, confidence_label
 
-def video_zone(): # aggiunge la cattura video
+def video_zone(video_frame): # aggiunge la cattura video
     video_canvas = tk.Canvas(
         video_frame,
         bg="black"
     )
     video_canvas.pack(fill="both", expand=True) # riempie tutto lo spazio
 
-def position_zone(): # aggiunge la posizione di target
+def position_zone(position_frame): # aggiunge la posizione di target
     position_label = tk.Label(
         position_frame,
         text="CENTER",
@@ -63,10 +64,10 @@ def position_zone(): # aggiunge la posizione di target
 
 if __name__ == "__main__":
     root = initialize()
-    config()
-    data_frame, video_frame, position_frame = frames()
-    data_zone()
-    video_zone()
-    position_zone()
+    config(root)
+    data_frame, video_frame, position_frame = frames(root)
+    target_label, status_label, confidence_label = data_zone(data_frame)
+    video_zone(video_frame)
+    position_zone(position_frame)
     
     root.mainloop()
