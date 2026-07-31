@@ -6,8 +6,6 @@ The program allows the user to select any object supported by the YOLO model (pe
 
 This project was designed as a modular computer vision application and serves as a foundation for future robotics and automation projects.
 
----
-
 ## Features
 
 - Live video capture (USB webcam or IP camera)
@@ -17,8 +15,6 @@ This project was designed as a modular computer vision application and serves as
 - Bounding boxes with labels and confidence scores
 - Unique color assigned to each detected class
 - Modular architecture for easy extension
-
----
 
 ## Supported Objects
 
@@ -45,7 +41,7 @@ The application supports all object classes available in the default YOLOv8 COCO
 
 ## Project Structure
 
-```
+```bash
 VisionTracker/
 │
 ├── main.py              # Application entry point
@@ -68,15 +64,8 @@ VisionTracker/
 4. YOLO detects every visible object.
 5. The application filters the selected class.
 6. The object's center is calculated.
-7. The object is classified as:
-
-- LEFT
-- CENTER
-- RIGHT
-
+7. The object is classified as LEFT, CENTER or RIGHT
 8. The result is displayed in real time.
-
----
 
 ## Technologies
 
@@ -85,15 +74,13 @@ VisionTracker/
 - Ultralytics YOLOv8 Nano
 - NumPy
 
----
-
 ## Installation
 
 Clone the repository:
 
 ```bash
 git clone https://github.com/alberellooo/ObjectTracker.git
-cd VisionTracker
+cd ObjectTracker
 ```
 
 Install the dependencies:
@@ -108,8 +95,6 @@ Run the application:
 python main.py
 ```
 
----
-
 ## Future Improvements
 
 - Multi-object tracking
@@ -119,8 +104,6 @@ python main.py
 - Webots simulation
 - Performance optimizations for embedded devices
 - Custom YOLO models
-
----
 
 ## License
 
