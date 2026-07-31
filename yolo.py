@@ -24,7 +24,7 @@ def sort_results(model, results):
             "name": name_obj,
             "conf": conf
             })
-    return everything
+    return everything # restituisce una lista di dizionari
 
 if __name__ == "__main__":
 
