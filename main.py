@@ -8,15 +8,17 @@ if __name__ == "__main__":
     canale = camera.initialize_camera()
     model = yolo.initialize_YOLO()
     target = question.ask_object(model)
+    check, frame = camera.read_frame(canale)
+    width, height = camera.dimension(frame)
     count = 0
     while True:
         check, frame = camera.read_frame(canale)
         if count % 10 == 0:
             results = yolo.get_results(model, frame)
             everything = yolo.sort_results(model, results)
-            frame, is_cat = direction.check_obj(frame, everything, target)
-            print(is_cat)
+            frame, pos_obj = direction.check_obj(frame, everything, target)
             count = 0
+        frame = direction.show_direction(frame, pos_obj, width, height)
         frame = show_result.draw_rectangles_and_names(frame, everything, target)
         count += 1
         camera.output_camera(frame)

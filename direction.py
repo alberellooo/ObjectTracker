@@ -29,7 +29,7 @@ def show_direction(frame, pos_obj, width, height):
     if pos_obj == -1:
         text = "LEFT"
     elif pos_obj == 0:
-        text = "FORWARD"
+        text = "CENTER"
     elif pos_obj == 1:
         text = "RIGHT"
     elif pos_obj == 2:
