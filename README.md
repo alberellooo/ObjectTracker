@@ -1,78 +1,101 @@
 # ObjectTracker
 
-ObjectTracker is a real-time object detection application built with Python, OpenCV, and YOLOv8 Nano. It captures video from a webcam, detects objects using YOLO, and determines whether a detected cat is located on the **left**, **center**, or **right** side of the camera view.
+![Visual Studio Code](https://img.shields.io/badge/Visual%20Studio%20Code-0078d7.svg?style=for-the-badge&logo=visual-studio-code&logoColor=white)
+![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
+![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)
+![ChatGPT](https://img.shields.io/badge/chatGPT-74aa9c?style=for-the-badge&logo=openai&logoColor=white)
+![Cline](https://img.shields.io/badge/Cline-1000?style=for-the-badge&logo=Cline&logoColor=fafafa&labelColor=17171c&color=17171c)
+
+**📄 Versione inglese: [README_EN.md](README_EN.md)**
+
+ObjectTracker è un'applicazione di rilevamento e localizzazione di oggetti in tempo reale, costruita con Python, OpenCV e YOLOv8 Nano. Cattura video dalla webcam, permette all'utente di selezionare quale oggetto tracciare tramite un menu a tendina, lo rileva con YOLO e determina se l'oggetto si trova a **sinistra**, al **centro** o a **destra** della vista della telecamera.
 
 ---
 
-## How it works
+## Come funziona
 
-1. The application opens the webcam and loads the YOLOv8 Nano model.
-2. YOLO performs object detection every 10 frames.
-3. All detected objects are parsed into a structured list (bounding box, class name, confidence).
-4. The application checks if a **cat** is detected among the objects.
-5. If a cat is found, its center is calculated and compared against two vertical lines that divide the frame into three areas:
-   - **Left** (0–40% of width)
-   - **Center** (40–60% of width)
-   - **Right** (60–100% of width)
-6. The result is printed to the console: `-1` (LEFT), `0` (FORWARD/CENTER), `1` (RIGHT), or `None` (no cat).
-7. Bounding boxes with class names and confidence scores are drawn on every frame.
-8. The video feed is displayed in an OpenCV window.
+1. L'applicazione apre una **finestra GUI Tkinter** dove l'utente seleziona quale oggetto tracciare da un menu a tendina contenente tutte le 80 classi COCO (person, cat, dog, car, ecc.).
+2. Dopo aver cliccato **"Confirm"**, la webcam si apre e il modello YOLOv8 Nano viene caricato.
+3. Ogni 10 frame, YOLO esegue il rilevamento degli oggetti sul frame corrente.
+4. Tutti gli oggetti rilevati vengono strutturati in una lista (bounding box, nome classe, confidence).
+5. L'applicazione verifica se l'**oggetto target selezionato** è stato rilevato.
+6. Se trovato, viene calcolato il centro del bounding box e confrontato con due linee verticali che dividono il frame in tre aree:
+   - **Sinistra** (0–40% della larghezza)
+   - **Centro** (40–60% della larghezza)
+   - **Destra** (60–100% della larghezza)
+7. La direzione viene mostrata come testo sul frame video: `LEFT`, `CENTER`, `RIGHT` o `NOT PRESENT`.
+8. I bounding box con nomi delle classi e confidence vengono disegnati **solo per l'oggetto target selezionato**.
+9. Il flusso video viene mostrato in una finestra OpenCV.
 
 ---
 
-## Project structure
+## Struttura del progetto
 
 ```text
 ObjectTracker/
 │
-├── main.py           # Application entry point. Initializes camera and YOLO,
-│                     # runs the detection loop, prints cat position.
+├── main.py           # Entry point dell'applicazione. Inizializza camera e YOLO,
+│                     # chiede all'utente di selezionare l'oggetto target,
+│                     # esegue il loop di detection, mostra i risultati.
 │
-├── camera.py         # Camera management: initialize, read frames, draw
-│                     # dividing lines, display output, and quit handler.
+├── camera.py         # Gestione telecamera: inizializzazione, lettura frame,
+│                     # disegno linee di divisione (40%/60%), output video,
+│                     # gestione uscita. Contiene anche funzioni di test.
 │
-├── yolo.py           # YOLOv8 model initialization, object detection,
-│                     # and result parsing into a list of dictionaries.
+├── yolo.py           # Inizializzazione modello YOLOv8 Nano, detection
+│                     # oggetti e parsing risultati in lista di dizionari.
 │
-├── direction.py      # Checks if a cat is detected, calculates its center,
-│                     # and determines its position (LEFT/CENTER/RIGHT).
+├── direction.py      # Verifica se l'oggetto target è rilevato, calcola
+│                     # il centro, determina la posizione (LEFT/CENTER/RIGHT)
+│                     # e mostra il testo della direzione sul frame.
 │
-├── show_result.py    # Draws bounding boxes, class names, and confidence
-│                     # scores on the frame with colored backgrounds.
+├── show_result.py    # Disegna bounding box, nomi delle classi e confidence
+│                     # sul frame (solo per l'oggetto target selezionato).
 │
-├── colors.py         # Color mapping for each of the 80 COCO classes.
+├── question.py       # GUI Tkinter: menu a tendina per selezionare quale
+│                     # oggetto tracciare tra le 80 classi COCO.
 │
-├── requirements.txt  # Project dependencies.
+├── colors.py         # Mappa dei colori per ognuna delle 80 classi COCO.
 │
-├── .gitignore        # Git ignored files.
+├── requirements.txt  # Dipendenze del progetto.
 │
-└── README.md         # This file.
+├── .gitignore        # File ignorati da Git.
+│
+└── README.md         # Questo file.
 ```
 
 ---
 
-## Detection logic
+## Logica di detection
 
-The frame is divided by two vertical lines at **40%** and **60%** of the image width:
+Il frame è diviso da due linee verticali al **40%** e **60%** della larghezza dell'immagine:
 
 ```bash
 |  LEFT (40%)  | CENTER (20%) |  RIGHT (40%)  |
 ```
 
-The center of the detected cat's bounding box is compared to these lines to determine its position.
+Il centro del bounding box dell'oggetto rilevato viene confrontato con queste linee per determinarne la posizione.
+
+| Valore di ritorno | Significato |
+| --- | --- |
+| `-1` | LEFT (sinistra) |
+| `0` | CENTER (centro) |
+| `1` | RIGHT (destra) |
+| `2` | NOT PRESENT (oggetto non trovato) |
 
 ---
 
-## Technologies
+## Tecnologie
 
 - **Python 3.8+**
-- **OpenCV** — Video capture and display
-- **Ultralytics YOLOv8 Nano** — Object detection
-- **NumPy** — Numerical operations
+- **OpenCV** — Cattura video, elaborazione frame e display
+- **Ultralytics YOLOv8 Nano** — Rilevamento oggetti
+- **Tkinter** — GUI per selezione oggetto (incluso in Python, nessuna installazione extra)
+- **NumPy** — Operazioni numeriche
 
 ---
 
-## Installation
+## Installazione
 
 ```bash
 git clone https://github.com/alberellooo/ObjectTracker.git
@@ -90,19 +113,31 @@ pip install -r requirements.txt
 
 ---
 
-## Usage
+## Utilizzo
 
 ```bash
 python main.py
 ```
 
-- Press **`q`** or click the **X** button to exit.
-- Detected cat position is printed to the console.
+1. Si apre una finestra GUI — seleziona l'oggetto da tracciare dal menu a tendina.
+2. Clicca **"Confirm"** per avviare.
+3. Appare il feed della webcam con bounding box e testo della direzione.
+4. Premi **`q`** o clicca il pulsante **X** per uscire.
 
 ---
 
-## Notes
+## Oggetti supportati
 
-- The application currently only tracks **cats** (hardcoded in `direction.py`).
-- YOLO detects all 80 COCO classes, but the direction logic filters for `"cat"`.
-- The webcam is accessed at index `0` (default).
+L'applicazione supporta tutte le 80 classi di oggetti del dataset COCO di YOLOv8, tra cui:
+
+- Person, bicycle, car, motorcycle, bus, train, truck, boat
+- Cat, dog, horse, sheep, cow, elephant, bear, zebra, giraffe
+- Bottle, cup, fork, knife, spoon, bowl, banana, apple, sandwich
+- Chair, couch, bed, dining table, toilet, tv, laptop, cell phone
+- ...e molti altri
+
+La lista completa viene caricata dinamicamente dal modello YOLO a runtime.
+
+---
+
+*README creato con [Cline](https://github.com/cline/cline)*
