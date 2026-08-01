@@ -24,25 +24,58 @@ def check_obj(frame, everything, target):
     if not exist:
         return frame, 2 # in caso non trova target
 
+def show_direction(frame, pos_obj, width, height):
+    
+    if pos_obj == -1:
+        text = "LEFT"
+    elif pos_obj == 0:
+        text = "FORWARD"
+    elif pos_obj == 1:
+        text = "RIGHT"
+    elif pos_obj == 2:
+        text = "NOT PRESENT"
+
+    text_props = {"font": cv2.FONT_HERSHEY_SIMPLEX, "scale": 1.5, "thickness": 3}
+    (text_props["text_width"], text_props["text_height"]), _ = cv2.getTextSize(
+        text,
+        text_props["font"],
+        text_props["scale"],
+        text_props["thickness"]
+    )
+    cv2.putText( # bordo
+        frame,
+        text,
+        ((width - text_props["text_width"])//2, height-30), # al centro in basso
+        text_props["font"],
+        text_props["scale"],
+        (255,255,255),
+        text_props["thickness"] + 5
+    )
+    cv2.putText( # testo
+        frame,
+        text,
+        ((width - text_props["text_width"])//2, height-30),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        1.5,
+        (0,0,0),
+        3
+    )
+    return frame
+
 if __name__ == "__main__":
     canale = camera.initialize_camera()
+    check, frame = camera.read_frame(canale)
+    width, height = camera.dimension(frame)
     model = yolo.initialize_YOLO()
     target = question.ask_object(model)
     while True:
         check, frame = camera.read_frame(canale)
         results = yolo.get_results(model, frame)
         everything = yolo.sort_results(model, results)
-        new_frame = show_result.draw_rectangles_and_names(frame, everything, target)
-        new_frame, is_obj = check_obj(frame, everything, target)
-        if is_obj == -1:
-            print("LEFT")
-        elif is_obj == 0:
-            print("FORWARD")
-        elif is_obj == 1:
-            print("RIGHT")
-        elif is_obj == 2:
-            print("ther isn't any", target, "in the frame")
-        camera.output_camera(new_frame)
+        frame = show_result.draw_rectangles_and_names(frame, everything, target)
+        frame, pos_obj = check_obj(frame, everything, target)
+        frame = show_direction(frame, pos_obj, width, height)
+        camera.output_camera(frame)
 
         if camera.quit(key_to_stop="q"):
             break
