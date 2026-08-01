@@ -95,6 +95,14 @@ Il centro del bounding box dell'oggetto rilevato viene confrontato con queste li
 
 ---
 
+## Prerequisiti
+
+- **Python 3.8+** installato sul sistema
+- Una **webcam** funzionante
+- Connessione a internet al primo avvio (per il download automatico del modello YOLOv8 Nano, ~6MB)
+
+---
+
 ## Installazione
 
 ```bash
@@ -110,6 +118,8 @@ source venv/bin/activate
 
 pip install -r requirements.txt
 ```
+
+> **Nota:** Al primo avvio, Ultralytics scaricherà automaticamente il file `yolov8n.pt` (~6MB) nella directory del progetto. È necessaria una connessione internet.
 
 ---
 
