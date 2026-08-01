@@ -20,15 +20,15 @@ def read_frame(canale):
     return check, frame
 
 def dimension(frame):
-    height, width = frame.shape[:2] # il terzo è channel che ritorna i canali BGR ma a me non serve
+    height, width = frame.shape[:2] # il terzo elemento è channel che ritorna i canali BGR ma a me non serve
     return width, height
 
-def draw_lines(frame, width, height, draw): # ho aggiunto draw come variabile perché quando uso la funzione su direction.py non voglio che disegni le linee sul frame
+def draw_lines(frame, width, height, draw): # ho aggiunto draw come variabile perché quando uso la funzione su direction.py non voglio che disegni le linee sul frame ma qui sì
         width_first_line = int(40/100*width)
         width_second_line = int(60/100*width)
         if draw:
-            cv2.line(frame, (width_first_line, width), (width_first_line, 0), (0, 0, 0), 5) # linea sinistra
-            cv2.line(frame, (width_second_line, height), (width_second_line, 0), (0, 0, 0), 5) # linea destra 
+            cv2.line(frame, (width_first_line, width), (width_first_line, 0), (0, 0, 0), 5) # linea sx
+            cv2.line(frame, (width_second_line, height), (width_second_line, 0), (0, 0, 0), 5) # linea dx 
         return frame, width_first_line, width_second_line
 
 def output_camera(frame):
@@ -37,9 +37,8 @@ def output_camera(frame):
 
 def quit(key_to_stop):
         key = cv2.waitKey(30) # ritorna un codice ASCII se premo qualcosa, altrimenti -1
-        # il secondo comando dice di stoppare quando clicco la X della finestra
-        if key == ord(key_to_stop) or cv2.getWindowProperty("output", cv2.WND_PROP_VISIBLE) == 0: 
-            cv2.destroyAllWindows() # chiude tutte le finestre (per sicurezza)
+        if key == ord(key_to_stop) or cv2.getWindowProperty("output", cv2.WND_PROP_VISIBLE) == 0: # il secondo comando dice di stoppare quando clicco la X della finestra
+            cv2.destroyAllWindows() # chiude la finestra
             return True
 
 # |---------------------------------- ||| TEST ||| ----------------------------------|
