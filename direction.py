@@ -6,7 +6,14 @@ La funzione ritorna -1 (LEFT), 0 (FORWARD) o 1 (RIGHT) e il file del robot pense
 import camera, yolo, show_result, question
 import cv2, numpy
 
-def check_obj(frame:numpy.ndarray, everything:list, target:str):
+def check_obj(frame:numpy.ndarray, everything:list, target:str) -> int:
+    """
+    Controlla se il target è presente nel frame e, se c'è, dice dove si trova.
+
+    Chiede il frame, cosa ha trovato YOLO e il target.
+
+    Ritorna se c'è e l'eventuale posizione approssimativa (LEFT, CENTER o RIGHT).
+    """
     exist = False
     for el in everything:
         if el["name"] == target:
@@ -26,6 +33,11 @@ def check_obj(frame:numpy.ndarray, everything:list, target:str):
     return pos_obj
 
 def show_direction(frame:numpy.ndarray, pos_obj:int, width:int, height:int):
+    """
+    Scrive RIGHT, CENTER o RIGHT in basso al centro della finestra se target c'è, altrimenti NOT PRESENT.
+
+    Chiede il frame, la posizione di target e l'altezza del frame (l'altezza è calcolata verso il basso quindi mi serve il valore massimo).
+    """
     if pos_obj == -1:
         text = "LEFT"
     elif pos_obj == 0:
@@ -35,7 +47,7 @@ def show_direction(frame:numpy.ndarray, pos_obj:int, width:int, height:int):
     elif pos_obj == 2:
         text = "NOT PRESENT"
     text_props = {"font": cv2.FONT_HERSHEY_SIMPLEX, "scale": 1.5, "thickness": 3}
-    (text_props["text_width"], text_props["text_height"]), _ = cv2.getTextSize(
+    (text_props["text_width"], text_props["text_height"]), _ = cv2.getTextSize( # calcola dimensioni testo
         text,
         text_props["font"],
         text_props["scale"],
