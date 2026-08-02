@@ -110,24 +110,24 @@ def test_rectangle(frame:numpy.ndarray):
 
 if __name__ == "__main__":
     
-    channel = initialize_camera() # fa partire videocamera
+    channel = initialize_camera()                                                           # fa partire videocamera
     
     while True:
-        check, frame = read_frame(channel) # ritorna il frame
+        check, frame = read_frame(channel)                                                  # ritorna il frame
 
         if check:
-            width, height = dimension(frame) # calcola dimensioni
+            width, height = dimension(frame)                                                # calcola dimensioni
             print("Frame catturato. Dimensioni:", str(width), "x", str(height))
         else:
             print("Frame perso")
         
-        width_first_line, width_second_line = draw_lines(frame, width, height, draw=True) # disegna linee
+        width_first_line, width_second_line = draw_lines(frame, width, height, draw=True)   # disegna linee
 
-        test_circle(frame, width, height, width_first_line, width_second_line) # TEST cerchio
+        test_circle(frame, width, height, width_first_line, width_second_line)              # TEST cerchio
 
-        test_rectangle(frame, width_first_line, width_second_line) # TEST rettangolo
+        test_rectangle(frame, width_first_line, width_second_line)                          # TEST rettangolo
 
-        output_camera(frame) # mostra frame
+        output_camera(frame)                                                                # mostra frame
 
-        if quit(): # termina codice
+        if quit():                                                                          # termina codice
              break

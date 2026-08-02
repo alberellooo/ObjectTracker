@@ -73,19 +73,19 @@ def show_direction(frame:numpy.ndarray, pos_obj:int, width:int, height:int):
     )
 
 if __name__ == "__main__":
-    canale = camera.initialize_camera()
-    check, frame = camera.read_frame(canale)
-    width, height = camera.dimension(frame)
-    model = yolo.initialize_YOLO()
-    target = question.ask_object(model)
+    canale = camera.initialize_camera()                                     # fa partire videocamera
+    check, frame = camera.read_frame(canale)                                # restituisce il frame
+    width, height = camera.dimension(frame)                                 # calcola dimensioni frame
+    model = yolo.initialize_YOLO()                                          # carica il modello YOLO
+    target = question.ask_object(model)                                     # chiede cosa si vuole cercare
     while True:
-        check, frame = camera.read_frame(canale)
-        results = yolo.get_results(model, frame)
-        everything = yolo.sort_results(model, results)
-        show_result.draw_rectangles_and_names(frame, everything, target)
-        pos_obj = check_obj(frame, everything, target)
-        show_direction(frame, pos_obj, width, height)
-        camera.output_camera(frame)
+        check, frame = camera.read_frame(canale)                            # restituisce il frame
+        results = yolo.get_results(model, frame)                            # restituisce tutti i dati di YOLO per quel frame
+        everything = yolo.sort_results(model, results)                      # organizza results
+        show_result.draw_rectangles_and_names(frame, everything, target)    # disegna il rettangolo attorno al target
+        pos_obj = check_obj(frame, everything, target)                      # dice la posizione approssimativa del target
+        show_direction(frame, pos_obj, width, height)                       # scrive la posizione nel frame
+        camera.output_camera(frame)                                         # mostra il frame
 
-        if camera.quit(key_to_stop="q"):
+        if camera.quit(key_to_stop="q"):                                    # ferma il codice
             break
