@@ -1,48 +1,89 @@
 """
-Questo codice prende i frame dalla scheda di acquisizione video e li elabora.
-Il risultato finale sarà che ogni frame è diviso in 3 parti.
-I segmenti sono grandi (rispetto alla larghezza):
+Cattura frame da una scheda di acquisizione video e li elabora.
+Il risultato finale sarà il frame diviso in 3 parti.
+I segmenti, rispetto alla larghezza del frame, occupano:
 - ai lati 40%
 - al centro 20%
-
-Lo scopo è di dire il robot di girare in base a dove si trova l'oggetto.
-Per esempio se l'oggetto si trova nella parte di sinistra, il robot girerà verso sinistra.
+Lo scopo è di dare i riferimenti per dire dove si trova il target.
 """
 
-import cv2
+import cv2, numpy # numpy lo uso per definire tipologia variabile di frame
 
-def initialize_camera():
-    canale = cv2.VideoCapture(0)
-    return canale
+def initialize_camera(cam:int=0) -> cv2.VideoCapture: 
+    """
+    Dice quale videocamera prendere.
 
-def read_frame(canale):
-    check, frame = canale.read()
+    Chiede quale sorgente prendere.
+
+    Ritorna il canale.
+    """
+    channel = cv2.VideoCapture(cam)
+    return channel
+
+def read_frame(channel:cv2.VideoCapture) -> tuple[int, numpy.ndarray]:
+    """
+    Legge i frame del canale
+
+    Chiede il canale.
+
+    Ritorna se il frame è stato catturato e il frame.
+    """
+    check, frame = channel.read()
     return check, frame
 
-def dimension(frame):
-    height, width = frame.shape[:2] # il terzo elemento è channel che ritorna i canali BGR ma a me non serve
+def dimension(frame:numpy.ndarray) -> tuple[int, int]:
+    """
+    Calcola le dimensioni in pixel del frame.
+
+    Chiede il frame.
+
+    Ritorna altezza e larghezza.
+    """
+    height, width = frame.shape[:2] # il terzo elemento è channel che ritorna il numero di canali colore ma a me non serve
     return width, height
 
-def draw_lines(frame, width, height, draw): # ho aggiunto draw come variabile perché quando uso la funzione su direction.py non voglio che disegni le linee sul frame ma qui sì
-        width_first_line = int(40/100*width)
-        width_second_line = int(60/100*width)
-        if draw:
-            cv2.line(frame, (width_first_line, width), (width_first_line, 0), (0, 0, 0), 5) # linea sx
-            cv2.line(frame, (width_second_line, height), (width_second_line, 0), (0, 0, 0), 5) # linea dx 
-        return frame, width_first_line, width_second_line
+def draw_lines(frame:numpy.ndarray, width:int, height:int, draw:bool) -> tuple[int, int]:
+    """
+    Calcola le posizioni delle linee che dividono lo schermo.
+    
+    Chiede il frame, la larghezza e l'altezza del frame e se si devono disegnare le linee.
+    
+    Ritorna la lunghezza di dove si trovano le due linee rispetto alla lunghezza del frame.
+    """
+    width_first_line = int(40/100*width)
+    width_second_line = int(60/100*width)
+    if draw: # ho aggiunto draw come variabile perché quando uso la funzione su direction.py non voglio che disegni le linee sul frame ma qui sì
+        cv2.line(frame, (width_first_line, width), (width_first_line, 0), (0, 0, 0), 5) # linea sx
+        cv2.line(frame, (width_second_line, height), (width_second_line, 0), (0, 0, 0), 5) # linea dx 
+    return width_first_line, width_second_line
 
-def output_camera(frame):
+def output_camera(frame:numpy.ndarray):
+    """
+    Mostra il frame.
+
+    Chiede il frame.
+    """
     cv2.namedWindow("output", cv2.WINDOW_NORMAL)
     cv2.imshow("output", frame)
 
-def quit(key_to_stop):
-        key = cv2.waitKey(30) # ritorna un codice ASCII se premo qualcosa, altrimenti -1
-        if key == ord(key_to_stop) or cv2.getWindowProperty("output", cv2.WND_PROP_VISIBLE) == 0: # il secondo comando dice di stoppare quando clicco la X della finestra
-            cv2.destroyAllWindows() # chiude la finestra
-            return True
+def quit() -> bool:
+    """
+    Mostra il frame per 30 frame e intanto controlla se chiudo la finestra.
+    
+    Ritorna True se ho chiuso la finestra.
+    """
+    cv2.waitKey(30)
+    if cv2.getWindowProperty("output", cv2.WND_PROP_VISIBLE) == 0: # controlla se ho chiuso la finestra
+        cv2.destroyAllWindows() # chiude tutte le finestre del codice aperte
+        return True
 
 # |---------------------------------- ||| TEST ||| ----------------------------------|
-def test_circle(frame, width, height, width_first_line, width_second_line):
+def test_circle(frame:numpy.ndarray, width:int, height:int):
+    """
+    TEST: disegna un cerchio al centro del frame.
+
+    Chiede il frame e la larghezza e l'altezza del frame.
+    """
     settings = {
         "center": (int(width/2), int(height/2)),
         "radius": 10,
@@ -50,15 +91,13 @@ def test_circle(frame, width, height, width_first_line, width_second_line):
         "thickness": -1 
     }
     cv2.circle(frame, settings["center"], settings["radius"], settings["color"], settings["thickness"])
-    if settings["center"][0] <= width_first_line:
-        cv2.putText(frame, "LEFT", (0, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 0), 3)
-    elif settings["center"][0] >= width_first_line and settings["center"][0] <= width_second_line:
-        cv2.putText(frame, "CENTER", (0, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 0), 3)
-    else:
-        cv2.putText(frame, "RIGHT", (0, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 0), 3)
-    return frame
 
-def test_rectangle(frame, width_first_line, width_second_line):
+def test_rectangle(frame:numpy.ndarray):
+    """
+    TEST: disegna un rettangolo.
+
+    Chiede il frame.
+    """
     settings = {
         "point1": (100, 400),
         "point2": (300, 300),
@@ -66,40 +105,29 @@ def test_rectangle(frame, width_first_line, width_second_line):
         "thickness": 2
     }
     cv2.rectangle(frame, settings["point1"], settings["point2"], settings["color"], settings["thickness"])
-    center = (int((settings["point1"][0] + settings["point2"][1]) / 2), int((settings["point1"][1] + settings["point2"][1]) / 2))
-    if center[0] < width_first_line:
-        cv2.putText(frame, "LEFT", (0, 60), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 0), 3)
-    elif center[0] > width_first_line and center[0] < width_second_line:
-        cv2.putText(frame, "CENTER", (0, 60), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 0), 3)
-    else:
-        cv2.putText(frame, "RIGHT", (0, 60), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 0), 3)
-    return frame
+
 # |---------------------------------- ||| FINE TEST ||| ----------------------------------|
 
 if __name__ == "__main__":
-
-    key_to_stop = "q"
     
-    canale = initialize_camera()
+    channel = initialize_camera() # fa partire videocamera
     
     while True:
-        check, frame = read_frame(canale)
+        check, frame = read_frame(channel) # ritorna il frame
 
         if check:
-            width, height = dimension(frame)
+            width, height = dimension(frame) # calcola dimensioni
             print("Frame catturato. Dimensioni:", str(width), "x", str(height))
         else:
             print("Frame perso")
         
-        frame, width_first_line, width_second_line = draw_lines(frame, width, height, draw=True)
+        width_first_line, width_second_line = draw_lines(frame, width, height, draw=True) # disegna linee
 
-        # prova per controllare un cerchio
-        test_circle(frame, width, height, width_first_line, width_second_line)
+        test_circle(frame, width, height, width_first_line, width_second_line) # TEST cerchio
 
-        # prova per controllare un rettangolo
-        test_rectangle(frame, width_first_line, width_second_line)
+        test_rectangle(frame, width_first_line, width_second_line) # TEST rettangolo
 
-        output_camera(frame)
+        output_camera(frame) # mostra frame
 
-        if quit(key_to_stop):
+        if quit(): # termina codice
              break

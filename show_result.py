@@ -17,8 +17,6 @@ def draw_rectangles_and_names(frame, everything, target):
             (text_w, text_h), baseline = cv2.getTextSize(testo, cv2.FONT_HERSHEY_SIMPLEX, 0.6, 3)
             cv2.rectangle(frame, (x1, y1 + 20 - text_h - 6), (x1 + text_w + 10, y1 + 20), COLORS[name_obj], -1) # background del nome                            
             cv2.putText(frame, testo, (x1 + 5, y1 + 15), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2) # nome
-    return frame
-
 
 if __name__ == "__main__":
     canale = camera.initialize_camera()
@@ -28,8 +26,8 @@ if __name__ == "__main__":
         check, frame = camera.read_frame(canale)
         results = yolo.get_results(model, frame)
         everything = yolo.sort_results(model, results)
-        new_frame = draw_rectangles_and_names(frame, everything, target)
-        camera.output_camera(new_frame)
+        draw_rectangles_and_names(frame, everything, target)
+        camera.output_camera(frame)
 
         if camera.quit(key_to_stop="q"):
             break

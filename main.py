@@ -16,10 +16,10 @@ if __name__ == "__main__":
         if count % 10 == 0:
             results = yolo.get_results(model, frame)
             everything = yolo.sort_results(model, results)
-            frame, pos_obj = direction.check_obj(frame, everything, target)
+            pos_obj = direction.check_obj(frame, everything, target)
             count = 0
-        frame = direction.show_direction(frame, pos_obj, width, height)
-        frame = show_result.draw_rectangles_and_names(frame, everything, target)
+        direction.show_direction(frame, pos_obj, width, height) # lo metto fuori dall'if altrimenti il testo si vedrebbe ogni 10 frame
+        show_result.draw_rectangles_and_names(frame, everything, target)
         count += 1
         camera.output_camera(frame)
 

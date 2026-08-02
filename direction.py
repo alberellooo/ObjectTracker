@@ -4,28 +4,28 @@ La funzione ritorna -1 (LEFT), 0 (FORWARD) o 1 (RIGHT) e il file del robot pense
 """
 
 import camera, yolo, show_result, question
-import cv2
+import cv2, numpy
 
-def check_obj(frame, everything, target):
+def check_obj(frame:numpy.ndarray, everything:list, target:str):
     exist = False
     for el in everything:
         if el["name"] == target:
             exist = True
             width, height = camera.dimension(frame)
-            frame, lline, rline = camera.draw_lines(frame, width, height, draw=False)
+            lline, rline = camera.draw_lines(frame, width, height, draw=False)
             x1, y1, x2, y2 = el["box"]
             center = (int((x1 + x2) / 2), int((y1 + y2) / 2))
             if center[0] < lline:
-                return frame, -1
+                pos_obj = -1
             elif center[0] > lline and center[0] < rline:
-                return frame, 0
+                pos_obj = 0
             else:
-                return frame, 1
-    if not exist:
-        return frame, 2 # in caso non trova target
+                pos_obj = 1
+    if not exist: # in caso non trova target
+        pos_obj = 2
+    return pos_obj
 
-def show_direction(frame, pos_obj, width, height):
-    
+def show_direction(frame:numpy.ndarray, pos_obj:int, width:int, height:int):
     if pos_obj == -1:
         text = "LEFT"
     elif pos_obj == 0:
@@ -34,7 +34,6 @@ def show_direction(frame, pos_obj, width, height):
         text = "RIGHT"
     elif pos_obj == 2:
         text = "NOT PRESENT"
-
     text_props = {"font": cv2.FONT_HERSHEY_SIMPLEX, "scale": 1.5, "thickness": 3}
     (text_props["text_width"], text_props["text_height"]), _ = cv2.getTextSize(
         text,
@@ -60,7 +59,6 @@ def show_direction(frame, pos_obj, width, height):
         (0,0,0),
         3
     )
-    return frame
 
 if __name__ == "__main__":
     canale = camera.initialize_camera()
@@ -72,9 +70,9 @@ if __name__ == "__main__":
         check, frame = camera.read_frame(canale)
         results = yolo.get_results(model, frame)
         everything = yolo.sort_results(model, results)
-        frame = show_result.draw_rectangles_and_names(frame, everything, target)
-        frame, pos_obj = check_obj(frame, everything, target)
-        frame = show_direction(frame, pos_obj, width, height)
+        show_result.draw_rectangles_and_names(frame, everything, target)
+        pos_obj = check_obj(frame, everything, target)
+        show_direction(frame, pos_obj, width, height)
         camera.output_camera(frame)
 
         if camera.quit(key_to_stop="q"):

@@ -1,5 +1,5 @@
 """
-Questo codice contiene le configurazioni di colore per ogni oggetto di YOLO
+Questo codice contiene le configurazioni di colore per ogni oggetto di YOLO.
 """
 
 COLORS = {
@@ -18,7 +18,7 @@ COLORS = {
     "parking meter": (0, 0, 128),
     "bench": (128, 128, 0),
     "bird": (128, 0, 128),
-    "cat": (0, 255, 0),             # Verde: bersaglio principale
+    "cat": (0, 255, 0),
     "dog": (0, 0, 255),
     "horse": (255, 128, 128),
     "sheep": (128, 255, 128),
