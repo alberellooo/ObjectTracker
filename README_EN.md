@@ -132,7 +132,7 @@ python main.py
 1. A GUI window opens — select the object to track from the dropdown.
 2. Click **"Confirm"** to start.
 3. The webcam feed appears with bounding boxes and direction text.
-4. Press **`q`** or click the **X** button to exit.
+4. Click the **X** button to exit.
 
 ---
 
@@ -149,5 +149,7 @@ The application supports all 80 object classes from the YOLOv8 COCO dataset, inc
 The full list is dynamically loaded from the YOLO model at runtime.
 
 ---
+
+*ChatGPT was used as a support tool during project development, helping to design, understand, and improve the code without replacing the main development process.*
 
 *README created with [Cline](https://github.com/cline/cline)*

@@ -132,7 +132,7 @@ python main.py
 1. Si apre una finestra GUI — seleziona l'oggetto da tracciare dal menu a tendina.
 2. Clicca **"Confirm"** per avviare.
 3. Appare il feed della webcam con bounding box e testo della direzione.
-4. Premi **`q`** o clicca il pulsante **X** per uscire.
+4. Clicca il pulsante **X** per uscire.
 
 ---
 
@@ -149,5 +149,7 @@ L'applicazione supporta tutte le 80 classi di oggetti del dataset COCO di YOLOv8
 La lista completa viene caricata dinamicamente dal modello YOLO a runtime.
 
 ---
+
+*ChatGPT è stato utilizzato come strumento di supporto durante lo sviluppo del progetto, aiutando a progettare, comprendere e migliorare il codice senza sostituirsi al processo di sviluppo principale.*
 
 *README creato con [Cline](https://github.com/cline/cline)*
