@@ -87,5 +87,5 @@ if __name__ == "__main__":
         show_direction(frame, pos_obj, width, height)                       # scrive la posizione nel frame
         camera.output_camera(frame)                                         # mostra il frame
 
-        if camera.quit(key_to_stop="q"):                                    # ferma il codice
+        if camera.quit():                                    # ferma il codice
             break
