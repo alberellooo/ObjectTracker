@@ -30,7 +30,7 @@ if __name__ == "__main__":
 
     # stampa una volta tutto quello che vede (test)
     canale = camera.initialize_camera()
-    check, frame = camera.read_frame(canale)
+    check, frame = canale.read()
     model = initialize_YOLO()
     results = get_results(model, frame)
     everything = sort_results(model, results)

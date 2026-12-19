@@ -8,11 +8,10 @@ if __name__ == "__main__":
     canale = camera.initialize_camera()                                     # fa partire videocamera
     model = yolo.initialize_YOLO()                                          # carica il modello YOLO
     target = question.ask_object(model)                                     # chiede cosa si vuole cercare
-    check, frame = camera.read_frame(canale)                                # restituisce il frame una volta per sapere dimensioni
-    width, height = camera.dimension(frame)                                 # calcola dimensioni frame
+    width, height = camera.calcola_dimensioni(canale.read()[1])			# cattura il frame una volta per sapere dimensioni
     count = 0
     while True:
-        check, frame = camera.read_frame(canale)                            # restituisce il frame
+        check, frame = canale.read()                            # restituisce il frame
         if count % 10 == 0:
             results = yolo.get_results(model, frame)                        # restituisce tutti i dati di YOLO per quel frame
             everything = yolo.sort_results(model, results)                  # organizza results

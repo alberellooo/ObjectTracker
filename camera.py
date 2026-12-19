@@ -7,71 +7,56 @@ I segmenti, rispetto alla larghezza del frame, occupano:
 Lo scopo è di dare i riferimenti per dire dove si trova il target.
 """
 
-import cv2, numpy 																			# numpy lo uso per definire tipologia variabile di frame
+import cv2, numpy
 
 def initialize_camera(cam:int=0) -> cv2.VideoCapture: 
-    """
-    Dice quale videocamera prendere.
+	"""Inizializza lo strumento di cattura video.
 
-    Chiede quale sorgente prendere.
+	:param int cam: opzionale - quale sorgente usare (0 = fotocamera principale (default))
+	
+    :return cv2.VideoCapture: il canale della cattura 
+	"""
+	channel = cv2.VideoCapture(cam)
+	return channel
 
-    Ritorna il canale.
-    """
-    channel = cv2.VideoCapture(cam)
-    return channel
-
-def read_frame(channel:cv2.VideoCapture) -> tuple[int, numpy.ndarray]:
-    """
-    Legge i frame del canale
-
-    Chiede il canale.
-
-    Ritorna se il frame è stato catturato e il frame.
-    """
-    check, frame = channel.read()
-    return check, frame
-
-def dimension(frame:numpy.ndarray) -> tuple[int, int]:
-    """
-    Calcola le dimensioni in pixel del frame.
-
-    Chiede il frame.
-
-    Ritorna altezza e larghezza.
-    """
-    height, width = frame.shape[:2] 														# il terzo elemento è channel che ritorna il numero di canali colore ma a me non serve
-    return width, height
-
-def draw_lines(frame:numpy.ndarray, width:int, height:int) -> tuple[int, int]:
-    """
-    Calcola le posizioni delle linee che dividono lo schermo.
+def calcola_dimensioni(frame:numpy.ndarray) -> tuple[int, int]:
+	"""Calcola le dimensioni in pixel del frame.
     
-    Chiede il frame, la larghezza e l'altezza del frame e se si devono disegnare le linee.
+	:param numpy.ndarray frame: frame catturato
+
+	:return tuple[int, int]: larghezza e altezza
+	"""
+	height, width = frame.shape[:2] # il terzo elemento ritorna il numero di canali colore (non serve)
+	return width, height
+
+def lines_position(width:int, height:int) -> tuple[float, float]:
+    """Calcola le posizioni delle linee che dividono lo schermo.
     
-    Ritorna la lunghezza di dove si trovano le due linee rispetto alla lunghezza del frame.
+    :param numpy.ndarray frame: frame catturato
+    :param int width: larghezza del frame
+    :param int height: altezza del frame
+    
+    :return tuple[int, int]: lunghezza di dove si trovano le due linee rispetto alla lunghezza del frame
     """
-    width_first_line = int(40/100*width)
-    width_second_line = int(60/100*width)
-    return width_first_line, width_second_line
+
+    return 40/100*width, 60/100*width
 
 def output_camera(frame:numpy.ndarray):
-    """
-    Mostra il frame.
+    """Mostra il frame.
 
-    Chiede il frame.
+    :param numpy.ndarray frame: frame catturato
     """
     cv2.namedWindow("output", cv2.WINDOW_NORMAL)
     cv2.imshow("output", frame)
 
 def quit() -> bool:
-    """
-    Controlla se chiudo la finestra.
+    """Controlla se la finestra viene chiusa.
     
-    Ritorna True se ho chiuso la finestra.
+	:return boolean: True se la finestra viene chiusa
     """
     cv2.waitKey(30)
-    if cv2.getWindowProperty("output", cv2.WND_PROP_VISIBLE) == 0:							# controlla se ho chiuso la finestra
-        cv2.destroyAllWindows() 															# chiude tutte le finestre del codice aperte
+    if cv2.getWindowProperty("output", cv2.WND_PROP_VISIBLE) == 0:		# controlla se ho chiuso la finestra
+        cv2.destroyAllWindows()										# chiude tutte le finestre del codice aperte
         return True
 
 if __name__ == "__main__":
@@ -79,10 +64,10 @@ if __name__ == "__main__":
     channel = initialize_camera()                                                           # fa partire videocamera
     
     while True:
-        check, frame = read_frame(channel)                                                  # ritorna il frame
+        check, frame = channel.read()														# ritorna il frame
 
         if check:
-            width, height = dimension(frame)												# calcola dimensioni
+            width, height = calcola_dimensioni(frame)										# calcola dimensioni
             print("Frame catturato. Dimensioni:", str(width), "x", str(height))
         else:
             print("Frame perso")

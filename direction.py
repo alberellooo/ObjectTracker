@@ -18,10 +18,11 @@ def check_obj(frame:numpy.ndarray, everything:list, target:str) -> int:
     for el in everything:
         if el["name"] == target:
             exist = True
-            width, height = camera.dimension(frame)
-            lline, rline = camera.draw_lines(frame, width, height)
+            width, height = camera.calcola_dimensioni(frame)
+            lline, rline = camera.lines_position(width, height)
+            print(lline)
             x1, y1, x2, y2 = el["box"]
-            center = (int((x1 + x2) / 2), int((y1 + y2) / 2))
+            center = ((x1 + x2) / 2, (y1 + y2) / 2)
             if center[0] < lline:
                 pos_obj = -1
             elif center[0] > lline and center[0] < rline:
@@ -74,12 +75,12 @@ def show_direction(frame:numpy.ndarray, pos_obj:int, width:int, height:int):
 
 if __name__ == "__main__":
     canale = camera.initialize_camera()                                     # fa partire videocamera
-    check, frame = camera.read_frame(canale)                                # restituisce il frame
-    width, height = camera.dimension(frame)                                 # calcola dimensioni frame
+    check, frame = canale.read()                                # restituisce il frame
+    width, height = camera.calcola_dimensioni(frame)                                 # calcola dimensioni frame
     model = yolo.initialize_YOLO()                                          # carica il modello YOLO
     target = question.ask_object(model)                                     # chiede cosa si vuole cercare
     while True:
-        check, frame = camera.read_frame(canale)                            # restituisce il frame
+        check, frame = canale.read()                            # restituisce il frame
         results = yolo.get_results(model, frame)                            # restituisce tutti i dati di YOLO per quel frame
         everything = yolo.sort_results(model, results)                      # organizza results
         show_result.draw_rectangles_and_names(frame, everything, target)    # disegna il rettangolo attorno al target

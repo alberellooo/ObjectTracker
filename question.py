@@ -5,12 +5,18 @@ import yolo
 import tkinter as tk
 from tkinter import ttk
 
-def ask_object(model):								# crea la finestra per scegliere cosa cercare
+def ask_object(model):
+    """Crea la finestra per scegliere cosa cercare
+    
+    :param model: modello YOLO
+    
+    :return str: il nome dell'oggetto da cercare
+    """
     root = tk.Tk()
     root.title("ObjectTracker")
     root.geometry("300x150")
     objects = sorted(list(model.names.values())) 	# restituisce una lista degli oggetti che YOLO riconosce
-    target = tk.StringVar() 						# dico a tkinter di creare una variabile dove salvare cosa sceglierò
+    target = tk.StringVar() 						# crea una variabile dove salvare cosa verrà scelto
     list_target = ttk.Combobox(
         root,
         values=objects,

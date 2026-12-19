@@ -23,7 +23,7 @@ if __name__ == "__main__":
     model = yolo.initialize_YOLO()
     target = question.ask_object(model)
     while True:
-        check, frame = camera.read_frame(canale)
+        check, frame = canale.read()
         results = yolo.get_results(model, frame)
         everything = yolo.sort_results(model, results)
         draw_rectangles_and_names(frame, everything, target)
