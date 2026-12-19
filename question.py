@@ -5,20 +5,20 @@ import yolo
 import tkinter as tk
 from tkinter import ttk
 
-def ask_object(model): # crea la finestra per scegliere cosa cercare
+def ask_object(model):								# crea la finestra per scegliere cosa cercare
     root = tk.Tk()
     root.title("ObjectTracker")
     root.geometry("300x150")
-    objects = sorted(list(model.names.values())) # restituisce una lista degli oggetti che YOLO riconosce
-    target = tk.StringVar() # dico a tkinter di creare una variabile dove salvare cosa sceglierò
+    objects = sorted(list(model.names.values())) 	# restituisce una lista degli oggetti che YOLO riconosce
+    target = tk.StringVar() 						# dico a tkinter di creare una variabile dove salvare cosa sceglierò
     list_target = ttk.Combobox(
         root,
         values=objects,
-        textvariable=target, # collego la scelta alla variabile target (altrimenti quando faccio root.destroy si perde)
+        textvariable=target, 						# collego la scelta alla variabile target (altrimenti quando faccio root.destroy si perde)
         state="readonly"
     )
-    list_target.set("person") # seleziona già un'opzione di default
-    list_target.pack(pady=20) # pady aggiunge spazio vuoto nella finestra
+    list_target.set("person") 						# seleziona già un'opzione di default
+    list_target.pack(pady=20) 						# pady aggiunge spazio vuoto nella finestra
     button = tk.Button(
         root,
         text="Confirm",

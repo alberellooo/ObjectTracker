@@ -19,7 +19,7 @@ def check_obj(frame:numpy.ndarray, everything:list, target:str) -> int:
         if el["name"] == target:
             exist = True
             width, height = camera.dimension(frame)
-            lline, rline = camera.draw_lines(frame, width, height, draw=False)
+            lline, rline = camera.draw_lines(frame, width, height)
             x1, y1, x2, y2 = el["box"]
             center = (int((x1 + x2) / 2), int((y1 + y2) / 2))
             if center[0] < lline:
@@ -87,5 +87,5 @@ if __name__ == "__main__":
         show_direction(frame, pos_obj, width, height)                       # scrive la posizione nel frame
         camera.output_camera(frame)                                         # mostra il frame
 
-        if camera.quit():                                    # ferma il codice
+        if camera.quit():                                                   # ferma il codice
             break

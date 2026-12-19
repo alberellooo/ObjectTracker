@@ -7,7 +7,7 @@ I segmenti, rispetto alla larghezza del frame, occupano:
 Lo scopo è di dare i riferimenti per dire dove si trova il target.
 """
 
-import cv2, numpy # numpy lo uso per definire tipologia variabile di frame
+import cv2, numpy 																			# numpy lo uso per definire tipologia variabile di frame
 
 def initialize_camera(cam:int=0) -> cv2.VideoCapture: 
     """
@@ -39,10 +39,10 @@ def dimension(frame:numpy.ndarray) -> tuple[int, int]:
 
     Ritorna altezza e larghezza.
     """
-    height, width = frame.shape[:2] # il terzo elemento è channel che ritorna il numero di canali colore ma a me non serve
+    height, width = frame.shape[:2] 														# il terzo elemento è channel che ritorna il numero di canali colore ma a me non serve
     return width, height
 
-def draw_lines(frame:numpy.ndarray, width:int, height:int, draw:bool) -> tuple[int, int]:
+def draw_lines(frame:numpy.ndarray, width:int, height:int) -> tuple[int, int]:
     """
     Calcola le posizioni delle linee che dividono lo schermo.
     
@@ -52,9 +52,6 @@ def draw_lines(frame:numpy.ndarray, width:int, height:int, draw:bool) -> tuple[i
     """
     width_first_line = int(40/100*width)
     width_second_line = int(60/100*width)
-    if draw: # ho aggiunto draw come variabile perché quando uso la funzione su direction.py non voglio che disegni le linee sul frame ma qui sì
-        cv2.line(frame, (width_first_line, width), (width_first_line, 0), (0, 0, 0), 5) # linea sx
-        cv2.line(frame, (width_second_line, height), (width_second_line, 0), (0, 0, 0), 5) # linea dx 
     return width_first_line, width_second_line
 
 def output_camera(frame:numpy.ndarray):
@@ -73,40 +70,9 @@ def quit() -> bool:
     Ritorna True se ho chiuso la finestra.
     """
     cv2.waitKey(30)
-    if cv2.getWindowProperty("output", cv2.WND_PROP_VISIBLE) == 0: # controlla se ho chiuso la finestra
-        cv2.destroyAllWindows() # chiude tutte le finestre del codice aperte
+    if cv2.getWindowProperty("output", cv2.WND_PROP_VISIBLE) == 0:							# controlla se ho chiuso la finestra
+        cv2.destroyAllWindows() 															# chiude tutte le finestre del codice aperte
         return True
-
-# |---------------------------------- ||| TEST ||| ----------------------------------|
-def test_circle(frame:numpy.ndarray, width:int, height:int):
-    """
-    TEST: disegna un cerchio al centro del frame.
-
-    Chiede il frame e la larghezza e l'altezza del frame.
-    """
-    settings = {
-        "center": (int(width/2), int(height/2)),
-        "radius": 10,
-        "color": (0, 0, 0),
-        "thickness": -1 
-    }
-    cv2.circle(frame, settings["center"], settings["radius"], settings["color"], settings["thickness"])
-
-def test_rectangle(frame:numpy.ndarray):
-    """
-    TEST: disegna un rettangolo.
-
-    Chiede il frame.
-    """
-    settings = {
-        "point1": (100, 400),
-        "point2": (300, 300),
-        "color": (0, 0, 0),
-        "thickness": 2
-    }
-    cv2.rectangle(frame, settings["point1"], settings["point2"], settings["color"], settings["thickness"])
-
-# |---------------------------------- ||| FINE TEST ||| ----------------------------------|
 
 if __name__ == "__main__":
     
@@ -116,18 +82,12 @@ if __name__ == "__main__":
         check, frame = read_frame(channel)                                                  # ritorna il frame
 
         if check:
-            width, height = dimension(frame)                                                # calcola dimensioni
+            width, height = dimension(frame)												# calcola dimensioni
             print("Frame catturato. Dimensioni:", str(width), "x", str(height))
         else:
             print("Frame perso")
-        
-        width_first_line, width_second_line = draw_lines(frame, width, height, draw=True)   # disegna linee
 
-        test_circle(frame, width, height)                                                   # TEST cerchio
-
-        test_rectangle(frame)                                                               # TEST rettangolo
-
-        output_camera(frame)                                                                # mostra frame
+        output_camera(frame)																# mostra frame
 
         if quit():                                                                          # termina codice
              break
