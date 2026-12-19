@@ -23,5 +23,5 @@ if __name__ == "__main__":
         count += 1
         camera.output_camera(frame)                                         # mostra frame
 
-        if camera.quit(key_to_stop="q"):                                    # termina codice
+        if camera.quit():                                    # termina codice
             break

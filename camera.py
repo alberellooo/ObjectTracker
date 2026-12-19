@@ -68,7 +68,7 @@ def output_camera(frame:numpy.ndarray):
 
 def quit() -> bool:
     """
-    Mostra il frame per 30 frame e intanto controlla se chiudo la finestra.
+    Controlla se chiudo la finestra.
     
     Ritorna True se ho chiuso la finestra.
     """
@@ -123,9 +123,9 @@ if __name__ == "__main__":
         
         width_first_line, width_second_line = draw_lines(frame, width, height, draw=True)   # disegna linee
 
-        test_circle(frame, width, height, width_first_line, width_second_line)              # TEST cerchio
+        test_circle(frame, width, height)                                                   # TEST cerchio
 
-        test_rectangle(frame, width_first_line, width_second_line)                          # TEST rettangolo
+        test_rectangle(frame)                                                               # TEST rettangolo
 
         output_camera(frame)                                                                # mostra frame
 
